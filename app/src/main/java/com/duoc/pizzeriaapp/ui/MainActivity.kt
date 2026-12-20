@@ -10,7 +10,7 @@ import com.duoc.pizzeriaapp.R
 import com.duoc.pizzeriaapp.utils.AnimationUtilsHelper
 import com.duoc.pizzeriaapp.utils.NotificationHelper
 
-class MainActivity : androidx.appcompat.app.AppCompatActivity() {
+class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,31 +19,31 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         val panelMenu = findViewById<View>(R.id.layoutMenuPrincipal)
         val tvAvisoPromo = findViewById<TextView>(R.id.tvAvisoPromo)
 
-        _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeIn(panelMenu)
+        AnimationUtilsHelper.fadeIn(panelMenu)
 
         findViewById<Button>(R.id.btnIrClientes).setOnClickListener {
-            startActivity(Intent(this, _root_ide_package_.com.duoc.pizzeriaapp.ui.ClientesActivity::class.java))
+            startActivity(Intent(this, ClientesActivity::class.java))
         }
 
         findViewById<Button>(R.id.btnIrPedidos).setOnClickListener {
-            startActivity(Intent(this, _root_ide_package_.com.duoc.pizzeriaapp.ui.PedidosActivity::class.java))
+            startActivity(Intent(this, PedidosActivity::class.java))
         }
 
         findViewById<Button>(R.id.btnEnviarPromo).setOnClickListener {
-            _root_ide_package_.com.duoc.pizzeriaapp.utils.NotificationHelper.mostrarNotificacion(
+            NotificationHelper.mostrarNotificacion(
                 this,
                 "Promoción Especial Pizzería",
                 "2x1 en Pizzas Familiares hoy hasta las 22:00 hrs."
             )
             if (tvAvisoPromo.visibility == View.VISIBLE) {
-                _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeOut(tvAvisoPromo)
+                AnimationUtilsHelper.fadeOut(tvAvisoPromo)
             } else {
-                _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeIn(tvAvisoPromo)
+                AnimationUtilsHelper.fadeIn(tvAvisoPromo)
             }
         }
 
         findViewById<Button>(R.id.btnCerrarSesion).setOnClickListener {
-            startActivity(Intent(this, _root_ide_package_.com.duoc.pizzeriaapp.ui.LoginActivity::class.java))
+            startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
     }

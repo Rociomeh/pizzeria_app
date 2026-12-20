@@ -16,9 +16,9 @@ import com.duoc.pizzeriaapp.utils.AnimationUtilsHelper
 import com.duoc.pizzeriaapp.utils.NotificationHelper
 import com.duoc.pizzeriaapp.viewmodel.PedidoViewModel
 
-class PedidosActivity : androidx.appcompat.app.AppCompatActivity() {
+class PedidosActivity : AppCompatActivity() {
 
-    private val viewModel: com.duoc.pizzeriaapp.viewmodel.PedidoViewModel by viewModels()
+    private val viewModel: PedidoViewModel by viewModels()
     private var recientesPrimero = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,11 +41,11 @@ class PedidosActivity : androidx.appcompat.app.AppCompatActivity() {
         spTamano.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, listOf("Personal", "Mediana", "Familiar"))
         spRepartidor.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, PizzeriaRepository.repartidores)
 
-        val filtros = listOf("Todos", _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.EN_PREPARACION.etiqueta, _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.EN_CAMINO.etiqueta, _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.ENTREGADO.etiqueta)
+        val filtros = listOf("Todos", EstadoPedido.EN_PREPARACION.etiqueta, EstadoPedido.EN_CAMINO.etiqueta, EstadoPedido.ENTREGADO.etiqueta)
         spFiltroEstado.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, filtros)
 
         val adapter =
-            _root_ide_package_.com.duoc.pizzeriaapp.ui.adapter.PedidoAdapter(
+            PedidoAdapter(
                 emptyList(),
                 onAvanzarEstado = { pedido -> viewModel.avanzarEstado(pedido.id) },
                 onCambiarRepartidor = { pedido ->
@@ -67,8 +67,8 @@ class PedidosActivity : androidx.appcompat.app.AppCompatActivity() {
         rv.adapter = adapter
 
         findViewById<Button>(R.id.btnToggleFormPedido).setOnClickListener {
-            if (formPedido.visibility == View.VISIBLE) _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeOut(formPedido)
-            else _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeIn(formPedido)
+            if (formPedido.visibility == View.VISIBLE) AnimationUtilsHelper.fadeOut(formPedido)
+            else AnimationUtilsHelper.fadeIn(formPedido)
         }
 
         findViewById<Button>(R.id.btnGuardarPedido).setOnClickListener {
@@ -77,15 +77,15 @@ class PedidosActivity : androidx.appcompat.app.AppCompatActivity() {
                 spTamano.selectedItem.toString(), etPreferencias.text.toString(), spRepartidor.selectedItem.toString()
             )
             etCliente.text.clear(); etPizza.text.clear(); etIngredientes.text.clear(); etPreferencias.text.clear()
-            _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeOut(formPedido)
+            AnimationUtilsHelper.fadeOut(formPedido)
         }
 
         spFiltroEstado.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) {
                 val estado = when (pos) {
-                    1 -> _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.EN_PREPARACION
-                    2 -> _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.EN_CAMINO
-                    3 -> _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.ENTREGADO
+                    1 -> EstadoPedido.EN_PREPARACION
+                    2 -> EstadoPedido.EN_CAMINO
+                    3 -> EstadoPedido.ENTREGADO
                     else -> null
                 }
                 viewModel.cargarPedidos(estado, recientesPrimero)
@@ -111,8 +111,8 @@ class PedidosActivity : androidx.appcompat.app.AppCompatActivity() {
         viewModel.pedidos.observe(this) { adapter.actualizarLista(it) }
         viewModel.mensaje.observe(this) { Toast.makeText(this, it, Toast.LENGTH_SHORT).show() }
         viewModel.pedidoActualizado.observe(this) { pedido ->
-            if (pedido != null && (pedido.estado == _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.EN_CAMINO || pedido.estado == _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.ENTREGADO)) {
-                _root_ide_package_.com.duoc.pizzeriaapp.utils.NotificationHelper.mostrarNotificacion(
+            if (pedido != null && (pedido.estado == EstadoPedido.EN_CAMINO || pedido.estado == EstadoPedido.ENTREGADO)) {
+                NotificationHelper.mostrarNotificacion(
                     this,
                     "Actualización Pedido #${pedido.id}",
                     "Tu pizza ${pedido.tipoPizza} está: ${pedido.estado.etiqueta} (Repartidor: ${pedido.repartidor})"

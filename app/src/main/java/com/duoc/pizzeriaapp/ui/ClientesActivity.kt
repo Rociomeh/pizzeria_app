@@ -14,9 +14,9 @@ import com.duoc.pizzeriaapp.ui.adapter.ClienteAdapter
 import com.duoc.pizzeriaapp.utils.AnimationUtilsHelper
 import com.duoc.pizzeriaapp.viewmodel.ClienteViewModel
 
-class ClientesActivity : androidx.appcompat.app.AppCompatActivity() {
+class ClientesActivity : AppCompatActivity() {
 
-    private val viewModel: com.duoc.pizzeriaapp.viewmodel.ClienteViewModel by viewModels()
+    private val viewModel: ClienteViewModel by viewModels()
     private var idEditando: Int? = null
     private var ordenAsc = true
 
@@ -36,7 +36,7 @@ class ClientesActivity : androidx.appcompat.app.AppCompatActivity() {
         val rv = findViewById<RecyclerView>(R.id.rvClientes)
 
         val adapter =
-            _root_ide_package_.com.duoc.pizzeriaapp.ui.adapter.ClienteAdapter(
+            ClienteAdapter(
                 emptyList(),
                 onEditar = { cliente ->
                     idEditando = cliente.id
@@ -44,7 +44,7 @@ class ClientesActivity : androidx.appcompat.app.AppCompatActivity() {
                     etTelefono.setText(cliente.telefono)
                     etDireccion.setText(cliente.direccion)
                     etPreferencias.setText(cliente.preferencias)
-                    if (formLayout.visibility != View.VISIBLE) _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeIn(
+                    if (formLayout.visibility != View.VISIBLE) AnimationUtilsHelper.fadeIn(
                         formLayout
                     )
                 },
@@ -57,8 +57,8 @@ class ClientesActivity : androidx.appcompat.app.AppCompatActivity() {
         btnToggleForm.setOnClickListener {
             idEditando = null
             etNombre.text.clear(); etTelefono.text.clear(); etDireccion.text.clear(); etPreferencias.text.clear()
-            if (formLayout.visibility == View.VISIBLE) _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeOut(formLayout)
-            else _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeIn(formLayout)
+            if (formLayout.visibility == View.VISIBLE) AnimationUtilsHelper.fadeOut(formLayout)
+            else AnimationUtilsHelper.fadeIn(formLayout)
         }
 
         btnGuardar.setOnClickListener {
@@ -67,11 +67,14 @@ class ClientesActivity : androidx.appcompat.app.AppCompatActivity() {
                 etDireccion.text.toString(), etPreferencias.text.toString()
             )
             idEditando = null
-            _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeOut(formLayout)
+            AnimationUtilsHelper.fadeOut(formLayout)
         }
 
         etBuscar.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) { viewModel.cargarClientes(s.toString(), ordenAsc) }
+            override fun afterTextChanged(s: Editable?) {
+                viewModel.cargarClientes(s.toString(), ordenAsc)
+            }
+
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })

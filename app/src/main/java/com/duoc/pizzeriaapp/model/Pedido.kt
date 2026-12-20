@@ -14,5 +14,5 @@ data class Pedido(
     val tamano: String,
     val preferenciasEntrega: String,
     var repartidor: String,
-    var estado: com.duoc.pizzeriaapp.model.EstadoPedido = _root_ide_package_.com.duoc.pizzeriaapp.model.EstadoPedido.EN_PREPARACION
+    var estado: EstadoPedido = EstadoPedido.EN_PREPARACION
 )

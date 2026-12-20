@@ -13,9 +13,9 @@ import com.duoc.pizzeriaapp.R
 import com.duoc.pizzeriaapp.utils.AnimationUtilsHelper
 import com.duoc.pizzeriaapp.viewmodel.AuthViewModel
 
-class LoginActivity : androidx.appcompat.app.AppCompatActivity() {
+class LoginActivity : AppCompatActivity() {
 
-    private val viewModel: com.duoc.pizzeriaapp.viewmodel.AuthViewModel by viewModels()
+    private val viewModel: AuthViewModel by viewModels()
 
     private val requestNotificationPerm = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -35,7 +35,7 @@ class LoginActivity : androidx.appcompat.app.AppCompatActivity() {
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val btnRecuperar = findViewById<Button>(R.id.btnRecuperar)
 
-        _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeIn(cardLogin)
+        AnimationUtilsHelper.fadeIn(cardLogin)
 
         btnLogin.setOnClickListener {
             viewModel.login(etEmail.text.toString(), etPassword.text.toString())
@@ -47,9 +47,9 @@ class LoginActivity : androidx.appcompat.app.AppCompatActivity() {
             result.onSuccess { usuario ->
                 Toast.makeText(this, "Bienvenido, ${usuario.nombre}", Toast.LENGTH_SHORT).show()
                 val intent = if (usuario.rol == "ADMIN") {
-                    Intent(this, _root_ide_package_.com.duoc.pizzeriaapp.ui.MainActivity::class.java)
+                    Intent(this, MainActivity::class.java)
                 } else {
-                    Intent(this, _root_ide_package_.com.duoc.pizzeriaapp.ui.ClientePortalActivity::class.java).apply {
+                    Intent(this, ClientePortalActivity::class.java).apply {
                         putExtra("EMAIL", usuario.email)
                         putExtra("NOMBRE", usuario.nombre)
                     }

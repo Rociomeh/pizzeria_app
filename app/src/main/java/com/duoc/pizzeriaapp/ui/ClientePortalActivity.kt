@@ -15,9 +15,9 @@ import com.duoc.pizzeriaapp.utils.AnimationUtilsHelper
 import com.duoc.pizzeriaapp.utils.NotificationHelper
 import com.duoc.pizzeriaapp.viewmodel.PedidoViewModel
 
-class ClientePortalActivity : androidx.appcompat.app.AppCompatActivity() {
+class ClientePortalActivity : AppCompatActivity() {
 
-    private val viewModel: com.duoc.pizzeriaapp.viewmodel.PedidoViewModel by viewModels()
+    private val viewModel: PedidoViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,10 +31,10 @@ class ClientePortalActivity : androidx.appcompat.app.AppCompatActivity() {
         val rv = findViewById<RecyclerView>(R.id.rvPedidosCliente)
 
         tvSaludo.text = "Hola, $nombre. Tus pedidos:"
-        _root_ide_package_.com.duoc.pizzeriaapp.utils.AnimationUtilsHelper.fadeIn(tvSaludo)
+        AnimationUtilsHelper.fadeIn(tvSaludo)
 
         val adapter =
-            _root_ide_package_.com.duoc.pizzeriaapp.ui.adapter.PedidoAdapter(
+            PedidoAdapter(
                 viewModel.obtenerPedidosDeCliente(email),
                 modoCliente = true
             )
@@ -51,7 +51,7 @@ class ClientePortalActivity : androidx.appcompat.app.AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnPromoCliente).setOnClickListener {
-            _root_ide_package_.com.duoc.pizzeriaapp.utils.NotificationHelper.mostrarNotificacion(
+            NotificationHelper.mostrarNotificacion(
                 this,
                 "¡Promoción para ti!",
                 "20% de descuento en tu próximo pedido usando el código PIZZA20."
@@ -59,7 +59,7 @@ class ClientePortalActivity : androidx.appcompat.app.AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnSalirCliente).setOnClickListener {
-            startActivity(Intent(this, _root_ide_package_.com.duoc.pizzeriaapp.ui.LoginActivity::class.java))
+            startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
     }
